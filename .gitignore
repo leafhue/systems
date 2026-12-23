@@ -4,5 +4,6 @@
 
 c/resources/
 
-# executables from ./c/basics/*/*.c
+# executables from ./c
 c/basics/*/*.exe
+c/assignments/*/*.exe
