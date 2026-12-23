@@ -1,4 +1,8 @@
-.vscode/
 
-# executables from ./c/basics/data-types/*.c
-c/basics/data-types/*.exe
+.vscode/
+.obsidian/
+
+c/resources/
+
+# executables from ./c/basics/*/*.c
+c/basics/*/*.exe
