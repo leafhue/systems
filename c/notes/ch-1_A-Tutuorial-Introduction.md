@@ -1,0 +1,151 @@
+# Chapter 1 - A Tutorial Introduction
+---
+## 1.1 Format Specifiers and Modifiers:
+```
+// Format Specifiers
+%d    // decimal - for int
+%f    // float - for float
+%lf   // long float - for double
+%c    // character - for char
+%s    // string - for character array
+
+// Format Modifiers
+%6f    // The no. before is used for modifying the "Width"
+       // of the output by adding white spaces for those empty spaces
+%06f   // The "0" before the no. adds the literal "0" in place of white space
+%.2f   // The no. after decimal ".2" modifies the "precision" of the output
+%+f    // The "+" sign adds the "+ve" or "-ve" symbols explicitely
+%-f    // With "-" sign, the white spaces or zeros
+       // are added from the "right-hand-side" instead of default left
+```
+
+### Escape sequence
+```
+\n    // new line character - it adds a new line wherever used
+\t    // tab - adds a single tab space
+\b    // backspace - moves the character one space back
+
+\     // use "\" tells compiler to ignore the special meaning
+      // of whatever character that comes next
+```
+
+---
+## 1.2 Variables and Arithmetic operations
+
+### Augmented arithmetic expressions
+```
+x += 1;    // x = x + 1;
+x -= 1;    // x = x - 1;
+x *= 1;    // x = x*1;
+x /= 1;    // x = x/1;
+```
+
+- NOTE: Dividing an `int` with `int` would give an `int` but if you expect it to be `float` divide it by `float`.
+---
+## 1.3 The `for` Statements
+
+```
+#include <stdio.h>
+main() {
+	int fahr;
+	for (fahr = 0; fahr <= 300; fahr = fahr + 20)
+		printf("%3d %6.1f\n", fahr, (5.0/9.0)*(fahr-32));
+}
+```
+
+The for statement is a loop, a generalization of the `while`. Within the parentheses, there are three parts, separated by semicolons.
+
+- The first part, the initialization
+		`fahr = 0;`
+	is done once, before the loop proper is entered.
+
+- The second part is the test or condition that controls the loop:
+		`fahr <= 300`
+	This condition is evaluated; if it is true, the body of the loop (here a single `printf`) is executed.
+
+- Then the increment step
+		`fahr = fahr + 20`
+	is executed, and the condition re-evaluated.
+
+The loop terminates if the condition has become false.
+
+---
+## 1.4 Symbolic Constants
+
+A `#define` line defines a symbolic name or symbolic constant to be a particular string of characters
+
+```
+#define name replacement list
+```
+
+Thereafter, any occurrence of name (not in quotes and not part of another name) will be replaced by the corresponding replacement text.
+
+The name has the same form as a variable name: a sequence of letters and digits that begins with a letter. The replacement text can be any sequence of characters; it is not limited to numbers.
+
+Example:
+```
+#include <stdio.h>
+
+#define LOWER 0 /* lower limit of table */
+#define UPPER 300 /* upper limit */
+#define STEP 20 /* step size */
+
+/* print Fahrenheit-Celsius table */
+main() {
+	int fahr;
+	for (fahr = LOWER; fahr <= UPPER; fahr = fahr + STEP)
+		printf("%3d %6.1f\n", fahr, (5.0/9.0)*(fahr-32));
+}
+```
+
+---
+## 1.5 Character Input and Output
+
+- The standard library provides several functions for reading or writing one character at a time, of which `getchar` and `putchar` are the simplest.
+	Each time it is called, `getchar` reads the next input character from a text stream and returns that as its value. That is, after
+		`c = getchar();`
+	the variable c contains the next character of input.
+
+- The function `putchar` prints a character each time it is called:
+		`putchar(c);`
+	prints the contents of the integer variable `c` as a character.
+
+- NOTE:
+```
+// Input
+fgets(array, size, stdin);        // read a line
+fscanf(stdin, "format", &var);    // read formatted values
+var = fgetc(stdin);               // read one character (var can be char or int)
+
+// Output
+fputs(string, stdout);            // write a string
+fprintf(stdout, "format", var);   // write formatted text
+fputc(character, stdout);         // write one character
+```
+
+**Pressing Enter types a real character, `\n`.**
+
+- `fgets` → takes it, and stores it inside the string
+- `fscanf` → doesn’t stores it so it has to be removed later
+- `fgetc`→ takes only a single character, so the `Enter` pressed has to be removed late
+
+Example:
+```
+  fputs("Your age: ", stdout);
+  fscanf(stdin, "%d", &age);
+  fgetc(stdin);
+  
+  fputs("Your GROUP letter: ", stdout);
+  group = fgetc(stdin);
+  fgetc(stdin);
+```
+
+### 1.5.1 File Copying
+### 1.5.2 Character Counting
+### 1.5.3 Line Counting
+### 1.5.4 Word Counting
+
+---
+## 1.6 Arrays
+
+
