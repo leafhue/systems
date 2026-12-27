@@ -1,7 +1,7 @@
 # Chapter 1 - A Tutorial Introduction
 ---
 ## 1.1 Format Specifiers and Modifiers:
-```
+```c
 // Format Specifiers
 %d    // decimal - for int
 %f    // float - for float
@@ -20,7 +20,7 @@
 ```
 
 ### Escape sequence
-```
+```c
 \n    // new line character - it adds a new line wherever used
 \t    // tab - adds a single tab space
 \b    // backspace - moves the character one space back
@@ -33,7 +33,7 @@
 ## 1.2 Variables and Arithmetic operations
 
 ### Augmented arithmetic expressions
-```
+```c
 x += 1;    // x = x + 1;
 x -= 1;    // x = x - 1;
 x *= 1;    // x = x*1;
@@ -44,7 +44,7 @@ x /= 1;    // x = x/1;
 ---
 ## 1.3 The `for` Statements
 
-```
+```c
 #include <stdio.h>
 main() {
 	int fahr;
@@ -74,7 +74,7 @@ The loop terminates if the condition has become false.
 
 A `#define` line defines a symbolic name or symbolic constant to be a particular string of characters
 
-```
+```c
 #define name replacement list
 ```
 
@@ -83,7 +83,7 @@ Thereafter, any occurrence of name (not in quotes and not part of another name) 
 The name has the same form as a variable name: a sequence of letters and digits that begins with a letter. The replacement text can be any sequence of characters; it is not limited to numbers.
 
 Example:
-```
+```c
 #include <stdio.h>
 
 #define LOWER 0 /* lower limit of table */
@@ -111,7 +111,7 @@ main() {
 	prints the contents of the integer variable `c` as a character.
 
 - NOTE:
-```
+```c
 // Input
 fgets(array, size, stdin);        // read a line
 fscanf(stdin, "format", &var);    // read formatted values
@@ -130,7 +130,7 @@ fputc(character, stdout);         // write one character
 - `fgetc`→ takes only a single character, so the `Enter` pressed has to be removed late
 
 Example:
-```
+```c
   fputs("Your age: ", stdout);
   fscanf(stdin, "%d", &age);
   fgetc(stdin);
@@ -140,10 +140,62 @@ Example:
   fgetc(stdin);
 ```
 
+---
 ### 1.5.1 File Copying
+
+**The two functions**
+- `getchar()` reads **one** character. Each call moves on to the next one.
+- `putchar(c)` prints one character.
+
+**The idea:** read a character; while it isn't `EOF`, print it and read the next.
+
+```c
+#include <stdio.h>
+
+int main(void) {
+  int c;
+
+  while ((c = getchar()) != EOF)
+    putchar(c);
+
+  return 0;
+}
+```
+
+**`EOF`**
+- Means "no more input". It's a named number, usually `-1`.
+- Send it with `Ctrl+Z` then Enter (Windows) or `Ctrl+D` (Linux), at the start of a line.
+
+**Why `int c`, not `char c`?**
+`c` must hold every possible character **and** `EOF`.
+
+**Assignments have a value**
+- `(c = getchar())` stores the character and also hands it on to be compared.
+
+**Parentheses matter** because `!=` happens before `=`.
+
+| Code                     | `c` holds     |
+| ------------------------ | ------------- |
+| `(c = getchar()) != EOF` | the character |
+| `c = getchar() != EOF`   | 1 or 0        |
+
+**Input behavior**
+- Typed text reaches the program after you press Enter.
+- Enter is a character too: `'\n'`.
+
+**`'\n'` is newline; `'\0'` is the null character.**
+
+---
 ### 1.5.2 Character Counting
+
+
+---
 ### 1.5.3 Line Counting
+
+
+---
 ### 1.5.4 Word Counting
+
 
 ---
 ## 1.6 Arrays
