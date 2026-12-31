@@ -186,18 +186,49 @@ int main(void) {
 **`'\n'` is newline; `'\0'` is the null character.**
 
 ---
-### 1.5.2 Character Counting
+### 1.5.2 Counting characters
 
+**Idea:** to count things, start at 0 and add 1 each time you see one.
+
+```c
+long nc = 0;              /* forget "= 0" and you count from garbage */
+while (getchar() != EOF)
+    ++nc;
+printf("%ld\n", nc);      /* %ld because nc is a long */
+```
+
+- **Pick a type by size:** `int` is only guaranteed up to 32767, `long` goes to at least about 2 billion.
+- **`++x` vs `x++`:** same on a line by itself. Inside a bigger expression, `++x` gives the new value and `x++` the old one.
+- **Ask yourself:** what happens with empty input? Here the loop never runs and prints 0.
 
 ---
-### 1.5.3 Line Counting
+### 1.5.3 Counting lines
 
+**Idea:** read every character, but only count the ones you care about.
+
+```c
+if (c == '\n')
+    ++nl;
+```
+
+- **Trap:** `c = '\n'` overwrites `c` and is always true. Read `==` as "equals" and `=` as "gets".
+- **Quotes:** `'n'` is the letter n, `'\n'` is a newline, `"\n"` is a string.
+- **Showing a backslash:** write `"\\t"` to print `\t` as text.
 
 ---
-### 1.5.4 Word Counting
+### 1.5.4 Counting words
 
+**Idea:** some questions depend on what came before, so store it in a variable.
 
+```c
+if (c == ' ' || c == '\n' || c == '\t')
+    state = OUT;
+else if (state == OUT) {   /* first letter of a new word */
+    state = IN;
+    ++nw;
+}
+```
+
+- **Why not count blanks?** Two blanks in a row would count as an extra word.
+- **Test with:** empty input, only blanks, several blanks between words, leading and trailing blanks.
 ---
-## 1.6 Arrays
-
-
